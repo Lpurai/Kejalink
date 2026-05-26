@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="483.0" prefWidth="600.0" style="-fx-background-color: #ffffff; -fx-border-color: #e0e0e0; -fx-border-width: 1;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.kejalink.AdminController">
+    <children>
+
+        <Label layoutX="30.0" layoutY="20.0" prefHeight="40.0" prefWidth="380.0" text="📊 LANDLORD ADMIN DASHBOARD" textFill="#0d47a1">
+            <font>
+                <Font name="System Bold" size="22.0" />
+            </font>
+        </Label>
+
+
+        <Hyperlink fx:id="logOut" layoutX="464.0" layoutY="26.0" onAction="#handleLogOut" style="-fx-text-fill: #d32f2f; -fx-font-weight: bold;" text="🚪 Log Out">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Hyperlink>
+
+        <AnchorPane layoutX="30.0" layoutY="75.0" prefHeight="65.0" prefWidth="165.0" style="-fx-background-color: #f5f5f5; -fx-background-radius: 6; -fx-border-color: #0d47a1; -fx-border-width: 0 0 0 4;">
+            <children>
+                <Label layoutX="12.0" layoutY="8.0" text="Properties" textFill="#666666">
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font>
+                </Label>
+                <Label fx:id="lblTotalProperties" layoutX="12.0" layoutY="26.0" text="0" textFill="#0d47a1">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                </Label>
+            </children>
+        </AnchorPane>
+
+        <AnchorPane layoutX="215.0" layoutY="75.0" prefHeight="65.0" prefWidth="165.0" style="-fx-background-color: #f5f5f5; -fx-background-radius: 6; -fx-border-color: #2e7d32; -fx-border-width: 0 0 0 4;">
+            <children>
+                <Label layoutX="12.0" layoutY="8.0" text="Total Rooms Listed" textFill="#666666">
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font>
+                </Label>
+                <Label fx:id="lblTotalRooms" layoutX="12.0" layoutY="26.0" text="0" textFill="#2e7d32">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                </Label>
+            </children>
+        </AnchorPane>
+
+        <AnchorPane layoutX="400.0" layoutY="75.0" prefHeight="65.0" prefWidth="170.0" style="-fx-background-color: #f5f5f5; -fx-background-radius: 6; -fx-border-color: #ef6c00; -fx-border-width: 0 0 0 4;">
+            <children>
+                <Label layoutX="12.0" layoutY="8.0" text="Gross Value (KES)" textFill="#666666">
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font>
+                </Label>
+                <Label fx:id="lblTotalValue" layoutX="12.0" layoutY="26.0" text="0.00" textFill="#ef6c00">
+                    <font>
+                        <Font name="System Bold" size="20.0" />
+                    </font>
+                </Label>
+            </children>
+        </AnchorPane>
+        <Label layoutX="30.0" layoutY="160.0" text="Live Room Inventory Status Overview" textFill="#333333">
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+        </Label>
+
+        <TableView fx:id="tblRooms" layoutX="30.0" layoutY="185.0" prefHeight="220.0" prefWidth="540.0" style="-fx-background-radius: 6; -fx-border-color: #cccccc; -fx-background-color: #ffffff;">
+            <columns>
+                <TableColumn fx:id="colProperty" prefWidth="160.0" text="Property Name" />
+                <TableColumn fx:id="colRoomNo" prefWidth="100.0" text="Room No." />
+                <TableColumn fx:id="colType" prefWidth="110.0" text="Room Type" />
+                <TableColumn fx:id="colPrice" prefWidth="100.0" text="Price (KES)" />
+                <TableColumn fx:id="colStatus" prefWidth="68.0" text="Status" />
+            </columns>
+        </TableView>
+
+        <Button fx:id="registerNewRoom" layoutX="30.0" layoutY="423.0" mnemonicParsing="false" onAction="#handleRegisterNewRoom" prefHeight="36.0" prefWidth="175.0" style="-fx-background-color: #0d47a1; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand; -fx-font-weight: bold;" text=" Register New Room">
+            <font>
+                <Font size="13.0" />
+            </font>
+        </Button>
+
+        <Button fx:id="refresh" layoutX="220.0" layoutY="423.0" mnemonicParsing="false" onAction="#refreshDashboard" prefHeight="36.0" prefWidth="110.0" style="-fx-background-color: #f5f5f5; -fx-text-fill: #333333; -fx-background-radius: 6; -fx-border-color: #cccccc; -fx-cursor: hand;" text="🔄 Refresh">
+            <font>
+                <Font size="13.0" />
+            </font>
+        </Button>
+    </children>
+</AnchorPane>

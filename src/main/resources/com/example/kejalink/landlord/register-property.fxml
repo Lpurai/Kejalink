@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="483.0" prefWidth="600.0" style="-fx-background-color: #ffffff; -fx-border-color: #e0e0e0; -fx-border-width: 1;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.kejalink.RegisterPropertyController">
+    <children>
+
+        <StackPane prefHeight="32.0" prefWidth="32.0">
+            <children>
+
+                <Circle fill="#FFB032" radius="16.0" stroke="TRANSPARENT" />
+
+                <Label fx:id="lblInitials" text="L" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+
+            </children>
+        </StackPane>
+        <Label fx:id="lblLandlordName" layoutX="45.0" layoutY="7.0" text="Loading..." textFill="#555555">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <Label layoutX="40.0" layoutY="24.0" prefHeight="47.0" prefWidth="520.0" text="🏢 REGISTER RENTAL PROPERTY" textFill="#0d47a1">
+            <font>
+                <Font name="System Bold" size="22.0" />
+            </font>
+        </Label>
+
+
+        <Label layoutX="40.0" layoutY="85.0" text="Property / Apartment Name" textFill="#555555">
+            <font>
+                <Font name="System Bold" size="13.0" />
+            </font></Label>
+        <TextField fx:id="txtPropertyName" layoutX="40.0" layoutY="108.0" prefHeight="38.0" prefWidth="520.0" promptText="e.g., Shalom Heights Villas" style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #cccccc; -fx-background-color: #fafafa; -fx-padding: 0 10 0 10;" />
+
+        <!-- Input 2: Location Area Zone Group -->
+        <Label layoutX="40.0" layoutY="165.0" prefHeight="18.0" prefWidth="158.0" text="Local Area Zone" textFill="#555555">
+            <font>
+                <Font name="System Bold" size="13.0" />
+            </font></Label>
+        <ComboBox fx:id="cmbZone" layoutX="40.0" layoutY="188.0" prefHeight="38.0" prefWidth="520.0" promptText="Select Local Area Zone" style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #cccccc; -fx-background-color: #fafafa; -fx-cursor: hand;" />
+
+        <!-- Input 3: Checkbox Controls Group (Dr. Ralph Req #2) -->
+        <Label layoutX="40.0" layoutY="248.0" text="Water Supply Reliability (Select All That Apply)" textFill="#555555">
+            <font>
+                <Font name="System Bold" size="13.0" />
+            </font></Label>
+        <CheckBox fx:id="chkBorehole" layoutX="45.0" layoutY="275.0" mnemonicParsing="false" style="-fx-cursor: hand;" text="Borehole System Available" textFill="#333333" />
+        <CheckBox fx:id="chkCouncil" layoutX="260.0" layoutY="275.0" mnemonicParsing="false" style="-fx-cursor: hand;" text="County Council / Municipal Connected" textFill="#333333" />
+
+        <Label layoutX="40.0" layoutY="320.0" text="Security Infrastructure Level" textFill="#555555">
+            <font>
+                <Font name="System Bold" size="13.0" />
+            </font></Label>
+        <RadioButton fx:id="radBasic" layoutX="45.0" layoutY="348.0" mnemonicParsing="false" style="-fx-cursor: hand;" text="Basic Gate &amp; Key" textFill="#333333" />
+        <RadioButton fx:id="radCctv" layoutX="215.0" layoutY="348.0" mnemonicParsing="false" style="-fx-cursor: hand;" text="CCTV Cameras" textFill="#333333" />
+        <RadioButton fx:id="radGuard" layoutX="375.0" layoutY="348.0" mnemonicParsing="false" style="-fx-cursor: hand;" text="24/7 Guard Hired" textFill="#333333" />
+
+
+        <Button fx:id="cancel" layoutX="40.0" layoutY="405.0" mnemonicParsing="false" onAction="#handleCancel" prefHeight="40.0" prefWidth="120.0" style="-fx-background-color: #e0e0e0; -fx-text-fill: #333333; -fx-background-radius: 6; -fx-cursor: hand; -fx-font-weight: bold;" text="Cancel">
+            <font>
+                <Font size="15.0" />
+            </font>
+        </Button>
+        <Button fx:id="saveContinue" layoutX="180.0" layoutY="405.0" mnemonicParsing="false" onAction="#handleSaveProperty" prefHeight="40.0" prefWidth="186.0" style="-fx-background-color: #0d47a1; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand; -fx-font-weight: bold; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 1);" text="Save &amp; Continue">
+            <font>
+                <Font size="15.0" />
+            </font>
+        </Button>
+        <Hyperlink fx:id="logout" layoutX="505.0" layoutY="415.0" onAction="#handleLogout" style="-fx-text-fill: #d32f2f; -fx-font-weight: bold;" text="Logout">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Hyperlink>
+      <HBox alignment="CENTER_LEFT" layoutX="367.0" layoutY="4.0" prefHeight="26.0" prefWidth="238.0" spacing="8.0" />
+      <Hyperlink fx:id="next" layoutX="422.0" layoutY="413.0" onAction="#goToRooms" style="-fx-background-color: #od47ai;" text="Next">
+         <font>
+            <Font name="System Bold" size="16.0" />
+         </font>
+      </Hyperlink>
+    </children>
+</AnchorPane>
